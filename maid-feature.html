@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maid Feature Details | Helping Hands</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="maid-feature.css" />
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Maid Feature Details</h2>
+    <form id="maidFeaturesForm">
+      <label for="duration">Available Duration:</label>
+      <select id="duration" required>
+        <option value="">-- Select Duration --</option>
+        <option value="Morning Only">Morning Only</option>
+        <option value="Evening Only">Evening Only</option>
+        <option value="Half Day">Half Day</option>
+        <option value="Full Day">Full Day</option>
+        <option value="24 Hours">24 Hours (Live-in)</option>
+      </select>
+
+      <label>What kind of work do you want to do?</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="Cooking" />Cooking</label>
+        <label><input type="checkbox" value="Cleaning" />Cleaning</label>
+        <label><input type="checkbox" value="Laundry" />Laundry</label>
+        <label><input type="checkbox" value="Babysitting" />Babysitting</label>
+        <label><input type="checkbox" value="Driving" />Driving</label>
+        <label><input type="checkbox" value="Others" />Others</label>
+      </div>
+
+      <label for="payment">Expected Payment (₹ per month):</label>
+      <input type="text" id="payment" placeholder="Enter your expected salary" required />
+
+      <label for="age">Your Age:</label>
+      <input type="text" id="age" placeholder="Enter your age" required />
+
+      <label for="additional">Additional Information:</label>
+      <textarea id="additional" rows="3" placeholder="Mention any experience, timing preferences, etc."></textarea>
+
+      <button type="submit">Submit & View Recruiters</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("maidFeaturesForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.location.href = "available-recruiters.html";
+    });
+  </script>
+
+</body>
+</html>

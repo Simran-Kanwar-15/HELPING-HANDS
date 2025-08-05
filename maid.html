@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Maid Registration | Helping Hands</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="maid-registration.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Maid Registration Form</h2>
+
+    <form id="maidForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="state">State:</label>
+      <select id="state" required>
+        <option value="">-- Select State --</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Punjab">Punjab</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Others">Others</option>
+      </select>
+      <input type="text" id="otherState" placeholder="Enter your state" />
+
+      <label for="city">City:</label>
+      <select id="city" required>
+        <option value="">-- Select City --</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Ludhiana">Ludhiana</option>
+        <option value="Lucknow">Lucknow</option>
+        <option value="Jaipur">Jaipur</option>
+        <option value="Others">Others</option>
+      </select>
+      <input type="text" id="otherCity" placeholder="Enter your city" />
+
+      <label for="pincode">Pincode:</label>
+      <input type="text" id="pincode" placeholder="Enter your area pincode" required>
+
+      <label for="address">Address:</label>
+      <textarea id="address" rows="3" placeholder="Enter your full address" required></textarea>
+
+      <label for="contact1">Contact Number 1:</label>
+      <input type="text" id="contact1" placeholder="Enter primary contact number" required>
+
+      <label for="contact2">Contact Number 2 (optional):</label>
+      <input type="text" id="contact2" placeholder="Enter alternate contact number">
+
+      <label for="aadhar">Aadhaar Card Number:</label>
+      <input type="text" id="aadhar" placeholder="Enter your Aadhaar number" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const stateSelect = document.getElementById("state");
+    const citySelect = document.getElementById("city");
+    const otherStateInput = document.getElementById("otherState");
+    const otherCityInput = document.getElementById("otherCity");
+
+    stateSelect.addEventListener("change", () => {
+      otherStateInput.style.display = stateSelect.value === "Others" ? "block" : "none";
+    });
+
+    citySelect.addEventListener("change", () => {
+      otherCityInput.style.display = citySelect.value === "Others" ? "block" : "none";
+    });
+
+    document.getElementById("maidForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      window.location.href = "maid-feature.html";
+    });
+  </script>
+
+</body>
+</html>

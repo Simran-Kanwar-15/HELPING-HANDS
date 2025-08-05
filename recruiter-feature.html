@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recruiter Preferences | Helping Hands</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="recruiter-feature.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Recruiter Requirement Form</h2>
+
+    <form id="recruiterForm">
+      <label for="duration">Preferred Time Duration:</label>
+      <select id="duration" required>
+        <option value="">-- Select Duration --</option>
+        <option value="12 hours">12 Hours</option>
+        <option value="24 hours">24 Hours</option>
+        <option value="Half day">Half Day</option>
+        <option value="Morning Only">Morning Only</option>
+        <option value="Evening Only">Evening Only</option>
+        <option value="Flexible / On-call">Flexible / On-call</option>
+      </select>
+
+      <label>Type of Work Required:</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" value="Cooking">Cooking</label>
+        <label><input type="checkbox" value="Cleaning">Cleaning</label>
+        <label><input type="checkbox" value="Laundry">Laundry</label>
+        <label><input type="checkbox" value="Babysitting">Babysitting</label>
+        <label><input type="checkbox" value="Driving">Driving</label>
+        <label><input type="checkbox" value="Elder Care">Elder Care</label>
+      </div>
+
+      <label for="gender">Preferred Gender:</label>
+      <select id="gender" required>
+        <option value="">-- Select Gender Preference --</option>
+        <option value="Female">Female</option>
+        <option value="Male">Male</option>
+        <option value="No Preference">No Preference</option>
+      </select>
+
+      <label for="notes">Additional Requirements:</label>
+      <textarea id="notes" rows="3" placeholder="Mention any timings, experience, language, etc."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("recruiterForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const duration = document.getElementById("duration").value;
+      const gender = document.getElementById("gender").value;
+      const notes = document.getElementById("notes").value;
+
+      const workList = [];
+      document.querySelectorAll(".checkbox-group input:checked").forEach(cb => {
+        workList.push(cb.value);
+      });
+
+      // Redirect to the maid listing page
+      window.location.href = "available-maids.html";
+    });
+  </script>
+
+</body>
+</html>

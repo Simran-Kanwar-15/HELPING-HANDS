@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Helping Hands | Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Helping Hands</h1>
+    <p>Choose your role to continue</p>
+
+    <form id="basicForm">
+      <label for="name">Your Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="role">Select Role:</label>
+      <select id="role" required>
+        <option value="">-- Select --</option>
+        <option value="maid">Maid</option>
+        <option value="recruiter">Recruiter</option>
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("basicForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const role = document.getElementById("role").value;
+
+      if (role === "maid") {
+        window.location.href = "maid.html";
+      } else if (role === "recruiter") {
+        window.location.href = "recruiter.html";
+      } else {
+        alert("Please select a valid role.");
+      }
+    });
+  </script>
+
+</body>
+</html>
